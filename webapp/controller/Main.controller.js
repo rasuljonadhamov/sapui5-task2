@@ -39,7 +39,16 @@ sap.ui.define(
           "newProductRating",
           "newProductPrice",
         ];
+        this.aProductV4FieldIds = [
+          "newProductV4Id",
+          "newProductV4Name",
+          "newProductV4Description",
+          "newProductV4ReleaseDate",
+          "newProductV4Rating",
+          "newProductV4Price",
+        ];
         this.sDeleteGroup = "deleteProducts";
+        this.sUpdateGroup = "updateGroup";
 
         const aBooks = [
           {
@@ -362,6 +371,64 @@ sap.ui.define(
         });
       },
 
+      async onAddProductV4() {
+        if (!this._oProductV4Dialog) {
+          this._oProductV4Dialog = await this.loadFragment({
+            name: "sapui5task2.view.AddProductV4Dialog",
+          });
+        }
+
+        const oContext = this.byId("productsV4Table")
+          .getBinding("items")
+          .create({});
+
+        oContext.created().catch((oError) => {
+          if (!oError.canceled) {
+            throw oError;
+          }
+        });
+
+        this._oProductV4Dialog.setBindingContext(oContext, "odataV4");
+        this._oProductV4Dialog.open();
+      },
+
+      onSaveProductV4() {
+        const oResults = this.aProductV4FieldIds.map((sId) =>
+          this._validateControl(this.byId(sId)),
+        );
+
+        if (oResults.includes(false)) {
+          return;
+        }
+
+        const oModel = this.getModel("odataV4");
+        const oResourceBundle = this.getResourceBundle();
+
+        oModel
+          .submitBatch(this.sUpdateGroup)
+          .then(() => {
+            if (oModel.hasPendingChanges(this.sUpdateGroup)) {
+              MessageBox.error(
+                oResourceBundle.getText("createProductErrorText"),
+              );
+              return;
+            }
+
+            this._closeProductV4Dialog();
+            MessageToast.show(
+              oResourceBundle.getText("createProductSuccessText"),
+            );
+          })
+          .catch(() => {
+            MessageBox.error(oResourceBundle.getText("createProductErrorText"));
+          });
+      },
+
+      onCancelProductV4() {
+        this._oProductV4Dialog.getBindingContext("odataV4").delete();
+        this._closeProductV4Dialog();
+      },
+
       /**
        * Switches the row of the pressed button into edit mode. The name is copied into
        * a draft property first, so the model keeps the saved name until the user
@@ -501,6 +568,15 @@ sap.ui.define(
 
         this._oProductDialog.setBindingContext(null, "odataV2");
         this._oProductDialog.close();
+      },
+
+      _closeProductV4Dialog() {
+        this.aProductV4FieldIds.forEach((sFieldId) => {
+          this.byId(sFieldId).setValueState("None");
+        });
+
+        this._oProductV4Dialog.setBindingContext(null, "odataV4");
+        this._oProductV4Dialog.close();
       },
 
       /**

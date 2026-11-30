@@ -1,0 +1,33 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog id="addProductV4Dialog" title="{i18n>addProductDialogTitle}" contentWidth="24rem">
+        <content>
+            <VBox id="addProductV4Form" class="sapUiSmallMargin">
+                <Label id="newProductV4IdLabel" text="{i18n>newProductIdLabel}" labelFor="newProductV4Id" required="true"/>
+                <Input id="newProductV4Id" type="Number" value="{path: 'odataV4>ID', type: 'sap.ui.model.odata.type.Int32', formatOptions: {groupingEnabled: false}}" valueStateText="{i18n>emptyFieldValueStateText}" liveChange=".onProductFieldChange"/>
+
+                <Label id="newProductV4NameLabel" text="{i18n>newProductNameLabel}" labelFor="newProductV4Name" required="true" class="sapUiSmallMarginTop"/>
+                <Input id="newProductV4Name" value="{odataV4>Name}" valueStateText="{i18n>emptyFieldValueStateText}" liveChange=".onProductFieldChange"/>
+
+                <Label id="newProductV4DescriptionLabel" text="{i18n>newProductDescriptionLabel}" labelFor="newProductV4Description" required="true" class="sapUiSmallMarginTop"/>
+                <Input id="newProductV4Description" value="{odataV4>Description}" valueStateText="{i18n>emptyFieldValueStateText}" liveChange=".onProductFieldChange"/>
+
+                <Label id="newProductV4ReleaseDateLabel" text="{i18n>newProductReleaseDateLabel}" labelFor="newProductV4ReleaseDate" required="true" class="sapUiSmallMarginTop"/>
+                <DatePicker id="newProductV4ReleaseDate" value="{path: 'odataV4>ReleaseDate', type: 'sap.ui.model.odata.type.DateTimeOffset', formatOptions: {pattern: 'MMM d, y'}}" valueStateText="{i18n>emptyFieldValueStateText}" change=".onProductFieldChange"/>
+
+                <Label id="newProductV4RatingLabel" text="{i18n>newProductRatingLabel}" labelFor="newProductV4Rating" required="true" class="sapUiSmallMarginTop"/>
+                <Input id="newProductV4Rating" type="Number" value="{path: 'odataV4>Rating', type: 'sap.ui.model.odata.type.Int16', formatOptions: {groupingEnabled: false}}" valueStateText="{i18n>emptyFieldValueStateText}" liveChange=".onProductFieldChange"/>
+
+                <Label id="newProductV4PriceLabel" text="{i18n>newProductPriceLabel}" labelFor="newProductV4Price" required="true" class="sapUiSmallMarginTop"/>
+                <Input id="newProductV4Price" type="Number" value="{path: 'odataV4>Price', type: 'sap.ui.model.odata.type.Double', formatOptions: {groupingEnabled: false}}" valueStateText="{i18n>emptyFieldValueStateText}" liveChange=".onProductFieldChange"/>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button id="saveProductV4Button" text="{i18n>saveButton}" type="Emphasized" press=".onSaveProductV4"/>
+        </beginButton>
+        <endButton>
+            <Button id="cancelProductV4Button" text="{i18n>cancelButton}" press=".onCancelProductV4"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

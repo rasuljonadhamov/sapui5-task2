@@ -87,6 +87,9 @@
           "groupProperties": {
             "deleteProducts": {
               "submit": "API"
+            },
+            "updateGroup": {
+              "submit": "API"
             }
           }
         }
