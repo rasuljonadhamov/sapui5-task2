@@ -1,11 +1,11 @@
 <core:FragmentDefinition
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
-    <Dialog id="addProductV4Dialog" title="{i18n>addProductDialogTitle}" contentWidth="24rem">
+    <Dialog id="addProductV4Dialog" title="{= ${ui>/isProductV4Edit} ? ${i18n>editProductDialogTitle} : ${i18n>addProductDialogTitle} }" contentWidth="24rem">
         <content>
             <VBox id="addProductV4Form" class="sapUiSmallMargin">
                 <Label id="newProductV4IdLabel" text="{i18n>newProductIdLabel}" labelFor="newProductV4Id" required="true"/>
-                <Input id="newProductV4Id" type="Number" value="{path: 'odataV4>ID', type: 'sap.ui.model.odata.type.Int32', formatOptions: {groupingEnabled: false}}" valueStateText="{i18n>emptyFieldValueStateText}" liveChange=".onProductFieldChange"/>
+                <Input id="newProductV4Id" type="Number" editable="{= !${ui>/isProductV4Edit} }" value="{path: 'odataV4>ID', type: 'sap.ui.model.odata.type.Int32', formatOptions: {groupingEnabled: false}}" valueStateText="{i18n>emptyFieldValueStateText}" liveChange=".onProductFieldChange"/>
 
                 <Label id="newProductV4NameLabel" text="{i18n>newProductNameLabel}" labelFor="newProductV4Name" required="true" class="sapUiSmallMarginTop"/>
                 <Input id="newProductV4Name" value="{odataV4>Name}" valueStateText="{i18n>emptyFieldValueStateText}" liveChange=".onProductFieldChange"/>
