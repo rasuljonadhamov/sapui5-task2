@@ -153,6 +153,9 @@
                             <Column hAlign="End">
                                 <Text text="Price"/>
                             </Column>
+                            <Column width="6rem" hAlign="Center">
+                                <Text text="{i18n>columnActions}"/>
+                            </Column>
                         </columns>
                         <items>
                             <ColumnListItem vAlign="Middle">
@@ -166,6 +169,7 @@
                                     }"/>
                                     <Text text="{odataV4>Rating}"/>
                                     <ObjectNumber number="{odataV4>Price}"/>
+                                    <Button text="{i18n>editButton}" icon="sap-icon://edit" press=".onEditProductV4"/>
                                 </cells>
                             </ColumnListItem>
                         </items>

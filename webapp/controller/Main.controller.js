@@ -121,6 +121,7 @@ sap.ui.define(
             hasProductsSelection: false,
             hasProductsV4Selection: false,
             isProductEdit: false,
+            isProductV4Edit: false,
           }),
           "ui",
         );
@@ -372,12 +373,6 @@ sap.ui.define(
       },
 
       async onAddProductV4() {
-        if (!this._oProductV4Dialog) {
-          this._oProductV4Dialog = await this.loadFragment({
-            name: "sapui5task2.view.AddProductV4Dialog",
-          });
-        }
-
         const oContext = this.byId("productsV4Table")
           .getBinding("items")
           .create({});
@@ -388,8 +383,13 @@ sap.ui.define(
           }
         });
 
-        this._oProductV4Dialog.setBindingContext(oContext, "odataV4");
-        this._oProductV4Dialog.open();
+        await this._openProductV4Dialog(oContext, false);
+      },
+
+      async onEditProductV4(oEvent) {
+        const oContext = oEvent.getSource().getBindingContext("odataV4");
+
+        await this._openProductV4Dialog(oContext, true);
       },
 
       onSaveProductV4() {
@@ -403,29 +403,37 @@ sap.ui.define(
 
         const oModel = this.getModel("odataV4");
         const oResourceBundle = this.getResourceBundle();
+        const bEdit = this.getModel("ui").getProperty("/isProductV4Edit");
+        const sSuccessText = bEdit
+          ? oResourceBundle.getText("updateProductSuccessText")
+          : oResourceBundle.getText("createProductSuccessText");
+        const sErrorText = bEdit
+          ? oResourceBundle.getText("updateProductErrorText")
+          : oResourceBundle.getText("createProductErrorText");
 
         oModel
           .submitBatch(this.sUpdateGroup)
           .then(() => {
             if (oModel.hasPendingChanges(this.sUpdateGroup)) {
-              MessageBox.error(
-                oResourceBundle.getText("createProductErrorText"),
-              );
+              MessageBox.error(sErrorText);
               return;
             }
 
             this._closeProductV4Dialog();
-            MessageToast.show(
-              oResourceBundle.getText("createProductSuccessText"),
-            );
+            MessageToast.show(sSuccessText);
           })
           .catch(() => {
-            MessageBox.error(oResourceBundle.getText("createProductErrorText"));
+            MessageBox.error(sErrorText);
           });
       },
 
       onCancelProductV4() {
-        this._oProductV4Dialog.getBindingContext("odataV4").delete();
+        if (this.getModel("ui").getProperty("/isProductV4Edit")) {
+          this.getModel("odataV4").resetChanges(this.sUpdateGroup);
+        } else {
+          this._oProductV4Dialog.getBindingContext("odataV4").delete();
+        }
+
         this._closeProductV4Dialog();
       },
 
@@ -568,6 +576,18 @@ sap.ui.define(
 
         this._oProductDialog.setBindingContext(null, "odataV2");
         this._oProductDialog.close();
+      },
+
+      async _openProductV4Dialog(oContext, bEdit) {
+        if (!this._oProductV4Dialog) {
+          this._oProductV4Dialog = await this.loadFragment({
+            name: "sapui5task2.view.AddProductV4Dialog",
+          });
+        }
+
+        this.getModel("ui").setProperty("/isProductV4Edit", bEdit);
+        this._oProductV4Dialog.setBindingContext(oContext, "odataV4");
+        this._oProductV4Dialog.open();
       },
 
       _closeProductV4Dialog() {
